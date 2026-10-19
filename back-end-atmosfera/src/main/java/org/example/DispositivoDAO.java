@@ -10,10 +10,10 @@ public class DispositivoDAO {
                 "VALUES(?,?,?,?);";
         try(Connection connection = Link.conectar();
             PreparedStatement pstmt = connection.prepareStatement(sql)){
-            pstmt.setString(1, dispositivo.getNomeDispositivo());
-            pstmt.setString(2, dispositivo.getLocalizacao());
-            pstmt.setString(3, dispositivo.getTipoDipositivo());
-            pstmt.setInt(4,dispositivo.getGatewayPai());
+            pstmt.setString(1, dispositivo.nomeDispositivo());
+            pstmt.setString(2, dispositivo.localizacao());
+            pstmt.setString(3, dispositivo.tipoDipositivo());
+            pstmt.setInt(4,dispositivo.gatewayPai());
             pstmt.executeUpdate();
         }
     }
