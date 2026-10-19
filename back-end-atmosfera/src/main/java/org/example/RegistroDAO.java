@@ -19,7 +19,7 @@ public class RegistroDAO {
          comando.setDouble(8, registro.getDirecao_vento());
          comando.setDouble(9, registro.getIntensidade_wifi());
          comando.setInt(10,   registro.getId_dispositivo_fk());
-         comando.executeQuery();
+         comando.executeUpdate();
      }
  }
 }
