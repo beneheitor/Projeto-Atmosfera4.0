@@ -4,17 +4,17 @@ public class Registro {
     private long id_registro;
     private int id_dispositivo_fk;
     private String timestamp;
-    private float temperatura;
-    private float umidade;
-    private float pressao;
-    private float altitude;
-    private float luminosidade;
-    private float velocidade_vento;
-    private float direcao_vento;
-    private float intensidade_wifi;
+    private double temperatura;
+    private double umidade;
+    private double pressao;
+    private double altitude;
+    private double luminosidade;
+    private double velocidade_vento;
+    private double direcao_vento;
+    private double intensidade_wifi;
 
-    public Registro(long id_registro, int id_dispositivo_fk, String timestamp, float temperatura, float umidade, float pressao, float altitude, float luminosidade, float velocidade_vento, float direcao_vento, float intensidade_wifi) {
-        this.id_registro = id_registro;
+    public Registro(String timestamp,   double temperatura, double umidade, double pressao, double altitude, double luminosidade, double velocidade_vento, double direcao_vento, double intensidade_wifi, int id_dispositivo_fk) {
+
         this.id_dispositivo_fk = id_dispositivo_fk;
         this.timestamp = timestamp;
         this.temperatura = temperatura;
@@ -39,35 +39,35 @@ public class Registro {
         return timestamp;
     }
 
-    public float getTemperatura() {
+    public double getTemperatura() {
         return temperatura;
     }
 
-    public float getUmidade() {
+    public double getUmidade() {
         return umidade;
     }
 
-    public float getPressao() {
+    public double getPressao() {
         return pressao;
     }
 
-    public float getAltitude() {
+    public double getAltitude() {
         return altitude;
     }
 
-    public float getLuminosidade() {
+    public double getLuminosidade() {
         return luminosidade;
     }
 
-    public float getVelocidade_vento() {
+    public double getVelocidade_vento() {
         return velocidade_vento;
     }
 
-    public float getDirecao_vento() {
+    public double getDirecao_vento() {
         return direcao_vento;
     }
 
-    public float getIntensidade_wifi() {
+    public double getIntensidade_wifi() {
         return intensidade_wifi;
     }
 }

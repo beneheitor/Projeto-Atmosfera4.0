@@ -10,7 +10,7 @@ public class Link {
     private static final String USER = "root";
     private static final String PASSWORD = "senaisp";
 
-    public Connection conectar() throws SQLException{
+    public static Connection conectar() throws SQLException{
         return DriverManager.getConnection(URL,USER,PASSWORD);
     }
 }
