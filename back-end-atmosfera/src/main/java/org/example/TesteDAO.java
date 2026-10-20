@@ -10,6 +10,6 @@ public class TesteDAO {
 
         dao.cadastrar(new Dispositivo("Garrafa", "Pizzaria","EndPoint", 1));
         dao2.cadastrar(new Atuadores("LED 8",true, "2026-10-19 10:00:28", 1));
-        dao3.cadastrar(new Registro(1, "1792403218",55.5,20.8,11.2,10.1,20.3,8.8,1.5,7.8));
+        dao3.cadastrar(new Registro("1792403218","2026-10-19 10:00:28",55.5,20.8,11.2,10.1,20.3,8.8,1.5,7.8,1));
     }
 }
