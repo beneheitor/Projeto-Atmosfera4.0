@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/Projeto-Atmosfera4.0.iml" filepath="$PROJECT_DIR$/.idea/Projeto-Atmosfera4.0.iml" />
+      <module fileurl="file://$PROJECT_DIR$/back-end-atmosfera/back-end-atmosfera.iml" filepath="$PROJECT_DIR$/back-end-atmosfera/back-end-atmosfera.iml" />
     </modules>
   </component>
 </project>

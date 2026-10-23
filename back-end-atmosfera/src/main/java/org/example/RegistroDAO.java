@@ -2,7 +2,10 @@ package org.example;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class RegistroDAO {
     public void cadastrar(Registro registro) throws SQLException {
@@ -22,5 +25,32 @@ public class RegistroDAO {
             comando.setInt(11, registro.id_dispositivo_fk());
             comando.executeUpdate();
         }
+    }
+
+    public List<Registro> listar() throws SQLException{
+        String sql = "SELECT * FROM registros;";
+        List<Registro> registros = new ArrayList<>();
+        try(Connection connection = Link.conectar();
+        PreparedStatement pstmt = connection.prepareStatement(sql);
+            ResultSet resultSet = pstmt.executeQuery()){
+            while (resultSet.next()){
+                Registro registro = new Registro(
+                        resultSet.getLong("id_registro"),
+                        resultSet.getString("time_stamp"),
+                        resultSet.getString("data_hora"),
+                        resultSet.getDouble("temperatura"),
+                        resultSet.getDouble("umidade"),
+                        resultSet.getDouble("pressao"),
+                        resultSet.getDouble("altitude"),
+                        resultSet.getDouble("luminosidade"),
+                        resultSet.getDouble("velocidade_vento"),
+                        resultSet.getDouble("direcao_vento"),
+                        resultSet.getDouble("intensidade_wifi"),
+                        resultSet.getInt("id_dispositivo_fk")
+                );
+                registros.add(registro);
+            }
+        }
+        return registros;
     }
 }

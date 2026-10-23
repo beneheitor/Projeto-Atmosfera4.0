@@ -13,4 +13,10 @@ public class Link {
     public static Connection conectar() throws SQLException{
         return DriverManager.getConnection(URL,USER,PASSWORD);
     }
+
+    public static void testarConexao() throws SQLException{
+        try (Connection ignored = Link.conectar()){
+            System.out.println("Banco de dados conectado!");
+        }
+    }
 }
