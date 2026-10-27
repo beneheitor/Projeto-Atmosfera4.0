@@ -19,7 +19,7 @@ public record Registro(
     }
 
     public String toJson(){
-        return "{\"id\":" + id_registro
+        return "\n{\"id\":" + id_registro
                 +",\"timestamp\":\"" + escapar(timestamp)
                 +",\"dataHora\":\"" + escapar(dataHora)
                 +",\"temperatura\":\"" + temperatura
