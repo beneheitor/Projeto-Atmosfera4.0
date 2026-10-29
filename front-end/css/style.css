@@ -12,6 +12,17 @@ body {
     padding: 11px;
     
 }
+table{
+   display: flex;
+   flex-grow: 1;
+    border: 1px solid;
+   
+}
+table,tr,th{
+   padding: 0px;
+  border: 1px solid;
+   
+}
 
 #dashboard {
     position: relative;
@@ -193,28 +204,50 @@ body {
 #dispositivo {
    display: flex;
    flex-direction: row;
+   gap: 30px;
    
 }
 .img_dis{
-    width: 30px;
-    height: 30px;
+        margin-top: 67px;
+    width: 80px;
+    height: 80px;
     
 }
-#total_dispositivos{
+#corpo_dispositivos{
     display: flex;
     flex-direction: column;
-
+     font-size: 20px;
+}
+#total_dispositivos{
+    font-size: 35px;
 }
 #total_atuadores{
+    font-size: 35px;
+}
+#barra{
+         width: 4px;
+    height: 184px;
+    background-color: #FFF;
+    margin: auto;
+    margin-top: 11px;
+        margin-right: 37px;
+    border-radius: 30px;
+    font-size: 1px;
+}
+#corpo_atuadores{
     display: flex;
     flex-direction: column;
+     font-size: 20px;
+
 }
 #mapa {
     
 }
 
 #tabela {
-    
+    display: flex;
+    box-sizing: border-box;
+    padding: 10px;
 }
 
 #Luminosidade {

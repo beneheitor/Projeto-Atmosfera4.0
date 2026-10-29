@@ -1,21 +1,24 @@
 package org.example;
 
+
 import com.sun.net.httpserver.*;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.net.InetSocketAddress;
+import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.SQLException;
+import java.util.HashMap;
 import java.util.List;
-import java.util.concurrent.Executor;
+import java.util.Map;
 import java.util.concurrent.Executors;
 
 
 public class Main {
     private static final RegistroDAO DAO = new RegistroDAO();
+
     public static void main(String[] args) throws Exception {
         Link.testarConexao();
         HttpServer servidor = HttpServer.create(new InetSocketAddress("0.0.0.0", 8080), 0);
@@ -69,7 +72,70 @@ public class Main {
         }
     }
 
-   /*private static void openPage(HttpExchange http) throws IOException {
+    private static void listar(HttpExchange http) throws IOException, SQLException {
+        //StringBuilder: classe para construir e alterar texto sem criar novas Strings
+        List<Registro> registros = DAO.listar();
+        StringBuilder json = new StringBuilder("[");
+        for (int i = 0; i < registros.size(); i++) {
+            if (i > 0) {
+                json.append(",");
+            }
+            json.append(registros.get(i).toJson());
+        }
+        json.append("]");
+        respond(http, 200, json.toString());
+    }
+
+    private static Map<String, Object> readForm(HttpExchange http) throws IOException {
+        String body = new String(
+                http.getRequestBody().readAllBytes(), StandardCharsets.UTF_8
+        );
+        Map<String, Object> data = new HashMap<>();
+
+        for (String field : body.split("&")) {
+            String[] parts = field.split("=", 11);
+            String name = URLDecoder.decode(parts[0], StandardCharsets.UTF_8);
+            String value = parts.length == 11
+                    ? URLDecoder.decode(parts[1], StandardCharsets.UTF_8) : "";
+            data.put(name, value);
+        }
+        return data;
+    }
+
+    private static void cadastrar(HttpExchange http) throws IOException, SQLException {
+        Map<String, Object> data = readForm(http);
+        String timeStamp = String.valueOf(data.getOrDefault("timestamp", "")).trim();
+        String dataHora = String.valueOf(data.getOrDefault("dataHora", "")).trim();
+        double temperatura = ((Number) data.getOrDefault("temperatura", "")).doubleValue();
+        double umidade = ((Number) data.getOrDefault("umidade", "")).doubleValue();
+        double pressao = ((Number) data.getOrDefault("pressao", "")).doubleValue();
+        double altitude = ((Number) data.getOrDefault("altitude", "")).doubleValue();
+        double luminosidade = ((Number) data.getOrDefault("luminosidade", "")).doubleValue();
+        double velocidade_vento = ((Number) data.getOrDefault("velocidade_vento", "")).doubleValue();
+        double direcao_vento = ((Number) data.getOrDefault("direcao_vento", "")).doubleValue();
+        double intensidade_wifi = ((Number) data.getOrDefault("intensidade_wifi", "")).doubleValue();
+        int id_dispositivo_fk = ((Number) data.getOrDefault("id_dispositivo_fk", "")).intValue();
+
+        if (timeStamp.isEmpty() || dataHora.isEmpty()) {
+            respond(http, 400, "{\"Erro\":\"Preencha todos os campos\"}");
+            return;
+        }
+        DAO.cadastrar(new Registro(timeStamp, dataHora, temperatura, umidade, pressao, altitude, luminosidade, velocidade_vento, direcao_vento, intensidade_wifi, id_dispositivo_fk));
+    }
+
+    private static void respond(HttpExchange http, int status, String message) throws IOException {
+        respond(http, status, message, "application/json");
+    }
+
+    private static void respond(HttpExchange http, int status, String message, String type) throws IOException {
+        byte[] response = message.getBytes(StandardCharsets.UTF_8);
+        http.getResponseHeaders().set("Content-type", type + "; charset=UTF-8");
+        http.sendResponseHeaders(status, response.length);
+        http.getResponseBody().write(response);
+        http.close();
+    }
+
+    /*private static void openPage(HttpExchange http) throws IOException {
         if (!http.getRequestMethod().equals("GET")) {
             respond(http, 405, "Método não permitido", "text/plain");
             return;
@@ -89,33 +155,4 @@ public class Main {
 
         }
     }*/
-
-    private static void listar(HttpExchange http) throws IOException, SQLException {
-        //StringBuilder: classe para construir e alterar texto sem criar novas Strings
-        List<Registro> registros = DAO.listar();
-        StringBuilder json = new StringBuilder("[");
-        for (int i = 0; i < registros.size(); i++) {
-            if (i > 0) {
-                json.append(",");
-            }
-            json.append(registros.get(i).toJson());
-        }
-        json.append("]");
-        respond(http, 200, json.toString());
-    }
-
-    private static void cadastrar(HttpExchange http) throws IOException, SQLException {
-    }
-
-    private static void respond(HttpExchange http, int status, String mensagem) throws IOException {
-        respond(http, status, mensagem, "application/json");
-    }
-
-    private static void respond(HttpExchange http, int status, String mensagem, String tipo) throws IOException {
-        byte[] response = mensagem.getBytes(StandardCharsets.UTF_8);
-        http.getResponseHeaders().set("Content-type", tipo + "; charset=UTF-8");
-        http.sendResponseHeaders(status, response.length);
-        http.getResponseBody().write(response);
-        http.close();
-    }
 }
