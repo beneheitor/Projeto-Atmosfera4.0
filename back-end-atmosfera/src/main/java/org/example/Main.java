@@ -1,9 +1,6 @@
 package org.example;
 
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpHandler;
-import com.sun.net.httpserver.HttpServer;
-import com.sun.net.httpserver.SimpleFileServer;
+import com.sun.net.httpserver.*;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,21 +10,38 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
 
-public class Main{
+public class Main {
     private static final RegistroDAO DAO = new RegistroDAO();
-
     public static void main(String[] args) throws Exception {
         Link.testarConexao();
         HttpServer servidor = HttpServer.create(new InetSocketAddress("0.0.0.0", 8080), 0);
-
         servidor.createContext("/api/atmosfera4", Main::managerMethods);
-        servidor.createContext("/", Main::openPage);
-        servidor.start();
+        Path folderFrontEnd = Path.of("../front-end").toAbsolutePath().normalize();
 
-        System.out.println("Mural aberto em: http://localhost:8080");
+        if (!Files.isDirectory(folderFrontEnd)) {
+            throw new IllegalStateException("FrontEnd não encontrado em: " + folderFrontEnd);
+        }
+        //HttpHandler: trata requisições HTTP
+        //SimpleFileServer: ferramenta do JDK arquivos estáticos
+        HttpHandler archives = SimpleFileServer.createFileHandler(folderFrontEnd);
+        servidor.createContext("/", exchange -> {
+            if (exchange.getRequestURI().getPath().equals("/")) {
+                exchange.getResponseHeaders().set("Location", "/index.html");
+                exchange.sendResponseHeaders(302, -1);
+                exchange.close();
+                return;
+            }
+            archives.handle(exchange);
+        });
+        //Executors: classe para administrar grupos de threads
+        //newFixedThreadPool: gerenciador de threads
+        servidor.setExecutor(Executors.newFixedThreadPool(8));
+        servidor.start();
+        System.out.println("Página aberta em: http://localhost:8080");
 
     }
 
@@ -55,31 +69,12 @@ public class Main{
         }
     }
 
-    private static void openPage(HttpExchange http) throws IOException {
-        HttpServer servidor = HttpServer.create(new InetSocketAddress("0.0.0.0", 8080), 0);
-
-
+   /*private static void openPage(HttpExchange http) throws IOException {
         if (!http.getRequestMethod().equals("GET")) {
             respond(http, 405, "Método não permitido", "text/plain");
             return;
         }
-
-        Path folderFrontEnd = Path.of("src/main/resources/public").toAbsolutePath().normalize();
-        if (!Files.isDirectory(folderFrontEnd)){
-            throw new IllegalStateException("FrontEnd não encontrado!");
-        }
-        HttpHandler files = SimpleFileServer.createFileHandler(folderFrontEnd);
-        servidor.createContext("/", exchange -> {
-            if (exchange.getRequestURI().getPath().equals("/")){
-                exchange.getRequestHeaders().set("Location", "index.html");
-                exchange.sendResponseHeaders(302,-1);
-                exchange.close();
-                return;
-            }
-            files.handle(exchange);
-            servidor.setExecutor(Executors.newFixedThreadPool(8));
-        });
-        /*try (InputStream file = Main.class.getResourceAsStream("/public/index.html")) {
+        try (InputStream file = Main.class.getResourceAsStream("/static/index.html")) {
             if (file == null) {
                 respond(http, 404, "Página não encontrada", "text/plain");
                 return;
@@ -92,8 +87,8 @@ public class Main{
             http.getResponseBody().write(page);
             http.close();
 
-        }*/
-    }
+        }
+    }*/
 
     private static void listar(HttpExchange http) throws IOException, SQLException {
         //StringBuilder: classe para construir e alterar texto sem criar novas Strings

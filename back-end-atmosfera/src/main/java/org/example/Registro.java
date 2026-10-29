@@ -30,7 +30,7 @@ public record Registro(
                 +",\"velocidade_vento\":\"" + velocidade_vento
                 +",\"direcao_vento\":\"" + direcao_vento
                 +",\"intesidade_wifi\":\"" + intensidade_wifi
-                +"\",\"id_dispositivo_fk\":\"" + id_dispositivo_fk + "\"}";
+                +"\",\"id_dispositivo_fk\":\"" + id_dispositivo_fk + "\"}\n";
     }
 
     private String escapar(String texto){
