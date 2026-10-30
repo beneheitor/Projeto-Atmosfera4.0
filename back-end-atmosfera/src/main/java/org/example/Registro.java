@@ -20,17 +20,17 @@ public record Registro(
 
     public String toJson(){
         return "\n{\"id\":" + id_registro
-                +",\"timestamp\":\"" + escapar(timestamp)
-                +",\"dataHora\":\"" + escapar(dataHora)
-                +",\"temperatura\":\"" + temperatura
-                +",\"umidade\":\"" + umidade
-                +",\"pressao\":\"" + pressao
-                +",\"altitude\":\"" + altitude
-                +",\"luminosidade\":\"" + luminosidade
-                +",\"velocidade_vento\":\"" + velocidade_vento
-                +",\"direcao_vento\":\"" + direcao_vento
-                +",\"intesidade_wifi\":\"" + intensidade_wifi
-                +"\",\"id_dispositivo_fk\":\"" + id_dispositivo_fk + "\"}\n";
+                +",\"timestamp\":\"" + escapar(timestamp) +"\""
+                +",\"dataHora\":\"" + escapar(dataHora) +"\""
+                +",\"temperatura\":" + temperatura
+                +",\"umidade\":" + umidade
+                +",\"pressao\":" + pressao
+                +",\"altitude\":" + altitude
+                +",\"luminosidade\":" + luminosidade
+                +",\"velocidade_vento\":" + velocidade_vento
+                +",\"direcao_vento\":" + direcao_vento
+                +",\"intensidade_wifi\":" + intensidade_wifi
+                +",\"id_dispositivo_fk\":" + id_dispositivo_fk + "}\n";
     }
 
     private String escapar(String texto){

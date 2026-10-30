@@ -95,7 +95,7 @@ public class Main {
         for (String field : body.split("&")) {
             String[] parts = field.split("=", 11);
             String name = URLDecoder.decode(parts[0], StandardCharsets.UTF_8);
-            String value = parts.length == 11
+            String value = parts.length >= 2
                     ? URLDecoder.decode(parts[1], StandardCharsets.UTF_8) : "";
             data.put(name, value);
         }
