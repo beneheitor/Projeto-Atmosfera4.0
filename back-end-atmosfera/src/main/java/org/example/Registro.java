@@ -20,8 +20,8 @@ public record Registro(
 
     public String toJson(){
         return "\n{\"id\":" + id_registro
-                +",\"timestamp\":\"" + escapar(timestamp) +"\""
-                +",\"dataHora\":\"" + escapar(dataHora) +"\""
+                +",\"time_stamp\":\"" + escapar(timestamp) +"\""
+                +",\"data_hora\":\"" + escapar(dataHora) +"\""
                 +",\"temperatura\":" + temperatura
                 +",\"umidade\":" + umidade
                 +",\"pressao\":" + pressao

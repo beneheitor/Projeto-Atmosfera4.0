@@ -69,7 +69,10 @@ public class Main {
         } catch (SQLException erro) {
             erro.printStackTrace();
             respond(http, 500, "{\"Erro\":\"Erro ao acessar o banco\"}");
-        }
+        }  catch (Exception erro) {
+            erro.printStackTrace();
+            respond(http, 500, "{\"Erro\":\"Erro interno\"}");
+    }
     }
 
     private static void listar(HttpExchange http) throws IOException, SQLException {
@@ -86,11 +89,11 @@ public class Main {
         respond(http, 200, json.toString());
     }
 
-    private static Map<String, Object> readForm(HttpExchange http) throws IOException {
+    private static Map<String, String> readForm(HttpExchange http) throws IOException {
         String body = new String(
                 http.getRequestBody().readAllBytes(), StandardCharsets.UTF_8
         );
-        Map<String, Object> data = new HashMap<>();
+        Map<String, String> data = new HashMap<>();
 
         for (String field : body.split("&")) {
             String[] parts = field.split("=", 11);
@@ -103,24 +106,24 @@ public class Main {
     }
 
     private static void cadastrar(HttpExchange http) throws IOException, SQLException {
-        Map<String, Object> data = readForm(http);
-        String timeStamp = String.valueOf(data.getOrDefault("timestamp", "")).trim();
-        String dataHora = String.valueOf(data.getOrDefault("dataHora", "")).trim();
-        double temperatura = ((Number) data.getOrDefault("temperatura", "")).doubleValue();
-        double umidade = ((Number) data.getOrDefault("umidade", "")).doubleValue();
-        double pressao = ((Number) data.getOrDefault("pressao", "")).doubleValue();
-        double altitude = ((Number) data.getOrDefault("altitude", "")).doubleValue();
-        double luminosidade = ((Number) data.getOrDefault("luminosidade", "")).doubleValue();
-        double velocidade_vento = ((Number) data.getOrDefault("velocidade_vento", "")).doubleValue();
-        double direcao_vento = ((Number) data.getOrDefault("direcao_vento", "")).doubleValue();
-        double intensidade_wifi = ((Number) data.getOrDefault("intensidade_wifi", "")).doubleValue();
-        int id_dispositivo_fk = ((Number) data.getOrDefault("id_dispositivo_fk", "")).intValue();
+        Map<String, String> data = readForm(http);
+        String time_stamp = String.valueOf(data.getOrDefault("time_stamp", "")).trim();
+        String data_hora = String.valueOf(data.getOrDefault("data_hora", "")).trim();
+        double temperatura = Double.parseDouble(data.getOrDefault("temperatura", ""));
+        double umidade = Double.parseDouble(data.getOrDefault("umidade", ""));
+        double pressao = Double.parseDouble(data.getOrDefault("pressao", ""));
+        double altitude = Double.parseDouble(data.getOrDefault("altitude", ""));
+        double luminosidade = Double.parseDouble(data.getOrDefault("luminosidade", ""));
+        double velocidade_vento = Double.parseDouble(data.getOrDefault("velocidade_vento", ""));
+        double direcao_vento = Double.parseDouble(data.getOrDefault("direcao_vento", ""));
+        double intensidade_wifi = Double.parseDouble(data.getOrDefault("intensidade_wifi", ""));
+        int id_dispositivo_fk = Integer.parseInt(data.getOrDefault("id_dispositivo_fk", ""));
 
-        if (timeStamp.isEmpty() || dataHora.isEmpty()) {
+        if (time_stamp.isEmpty() || data_hora.isEmpty()) {
             respond(http, 400, "{\"Erro\":\"Preencha todos os campos\"}");
             return;
         }
-        DAO.cadastrar(new Registro(timeStamp, dataHora, temperatura, umidade, pressao, altitude, luminosidade, velocidade_vento, direcao_vento, intensidade_wifi, id_dispositivo_fk));
+        DAO.cadastrar(new Registro(time_stamp, data_hora, temperatura, umidade, pressao, altitude, luminosidade, velocidade_vento, direcao_vento, intensidade_wifi, id_dispositivo_fk));
     }
 
     private static void respond(HttpExchange http, int status, String message) throws IOException {
