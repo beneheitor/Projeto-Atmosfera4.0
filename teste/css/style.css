@@ -1,0 +1,275 @@
+* {
+    margin: 0;
+    padding: 0;
+     font-family: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    font-weight: bold;
+    color: white
+    
+}
+
+body {
+    background: rgb(25, 25, 37);
+    padding: 11px;
+    
+}
+table{
+   display: flex;
+   flex-grow: 1;
+    border: 1px solid;
+   
+}
+table,tr,th{
+   padding: 0px;
+  border: 1px solid;
+   
+}
+
+#dashboard {
+    position: relative;
+    z-index: 2;
+    background: #0d0d0d;
+     
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border: 1px white;
+    border-style: ridge;
+    border-radius: 20px;
+}
+
+
+#temperatura {
+    display: grid;
+    grid-template-rows: 50px 215px 110px;
+    position: relative;
+    box-sizing: border-box;
+    padding: 10px;
+    z-index: 1;
+   
+
+    font-size: 10px;
+
+    margin-left: 50px;
+    width: 400px;
+    height: 400px;
+    background: #FDB57C;
+    background: linear-gradient(130deg, rgb(250, 192, 144) 1%, rgb(252, 165, 108) 15%, rgb(250, 116, 59) 59%, rgb(248, 91, 24) 100%);
+        box-shadow: 0px 0px 694px 8px rgba(255, 153, 1, 0.801);
+
+    border-radius: 41px;
+}
+
+#endereco {
+    display: flex;
+    flex-direction: row;
+
+}
+
+#estado {
+    margin: auto;
+    margin-left: 87px;
+}
+
+#clima {
+    display: grid;
+        grid-template-columns: 288px 100px;
+}
+
+#celsius {
+    font-size: 65px;
+}
+
+#tempo {
+    display: flex;
+    flex-direction: column;
+}
+
+#botoes {
+   display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    height: 240px;
+    gap: 25px;
+    width: 77px;
+}
+
+#sol {
+    width: 125px;
+    height: 125px;
+}
+
+#localizacao {
+    width: 31px;
+
+    height: 29px;
+}
+.botao{
+     width: 22px;
+    height: 22px;
+    border-radius: 42px;
+     border: none;
+}
+#manha{
+    background: rgb(248, 91, 24);
+}
+#tarde{
+    background: #65c4f0;
+}
+#noite{
+    background: #3153ee;
+}
+#madrugada{
+     background: #1a10a7;
+}
+#carrosel {
+    display: flex;
+    flex-direction: row;
+    margin-top: 40px;
+    margin-left: -9px;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+}
+
+.locais {
+    background: #ffb880;
+    height: 65px;
+    width: 97px;
+    border-radius: 25px;
+    opacity: 0.5;
+}
+
+.seta {
+    width: 30px;
+    height: 30px;
+}
+
+#graficos {
+    margin-top: 30px;
+    margin-left: 50px;
+    display: grid;
+    grid-template-columns: 190px 190px;
+    grid-template-rows: 130px 130px 130px;
+    gap: 20px;
+    
+}
+
+.registro {
+    border: 1px ridge transparent;
+    border-radius: 20px;
+    background-image: linear-gradient(#141414, #141414),
+        linear-gradient(90deg, rgba(245, 245, 245, 1) 27%, rgba(0, 0, 0, 1) 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+        padding: 10px;
+        display: inline-block;
+}
+.icon{
+    width: 20px;
+    height: 20px;
+}
+.coleta{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 170px;
+       height: 71px;
+    font-size: 54px;
+}
+.fundo{
+     border: 1px ridge transparent;
+    border-radius: 20px;
+    background-image: linear-gradient(#141414, #141414),
+        linear-gradient(90deg, rgba(245, 245, 245, 1) 27%, rgba(0, 0, 0, 1) 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+#meio {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 900px;
+    grid-template-rows: 205px 405px 212px;
+}
+
+#final {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 425px;
+    grid-template-rows: 205px 405px 96px 96px;
+}
+
+#dispositivo {
+   display: flex;
+   flex-direction: row;
+   gap: 30px;
+   
+}
+.img_dis{
+        margin-top: 67px;
+    width: 80px;
+    height: 80px;
+    
+}
+#corpo_dispositivos{
+    display: flex;
+    flex-direction: column;
+     font-size: 20px;
+}
+#total_dispositivos{
+    font-size: 35px;
+}
+#total_atuadores{
+    font-size: 35px;
+}
+#barra{
+         width: 4px;
+    height: 184px;
+    background-color: #FFF;
+    margin: auto;
+    margin-top: 11px;
+        margin-right: 37px;
+    border-radius: 30px;
+    font-size: 1px;
+}
+#corpo_atuadores{
+    display: flex;
+    flex-direction: column;
+     font-size: 20px;
+
+}
+#mapa {
+    
+}
+
+#tabela {
+    display: flex;
+    box-sizing: border-box;
+    padding: 10px;
+}
+
+#Luminosidade {
+   
+}
+
+#qualidade_ar {
+
+}
+
+#luz {
+    width: 10px;
+    height: 10px;
+    position: relative;
+    z-index: 2;
+    box-shadow: -458px 419px 200px 334px rgb(44 57 177 / 41%);
+}
+
+#menu_dispositivo {
+  
+}
+
+#robo_iot {
+   
+}

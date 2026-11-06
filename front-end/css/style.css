@@ -3,32 +3,41 @@
     padding: 0;
      font-family: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
     font-weight: bold;
-    color: white
-    
+    color: white;
+      box-sizing: border-box;
 }
 
 body {
-    background: rgb(25, 25, 37);
+    background: rgb(39, 37, 37);
     padding: 11px;
     
 }
+main{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 table{
-   display: flex;
-   flex-grow: 1;
+    width: 100%;
+    height: auto;
+   table-layout: fixed; 
+    padding: 5px;
+     border: 1px solid;
+    border-collapse: collapse;
+    border-radius: 20px;
+    }  
+tr,th,td{
+     height: 32px;    
+    padding: 3px;
     border: 1px solid;
-   
-}
-table,tr,th{
-   padding: 0px;
-  border: 1px solid;
-   
-}
-
+    }
+thead{
+ border-radius: 20px;
+     }
 #dashboard {
     position: relative;
     z-index: 2;
-    background: #0d0d0d;
-     
+    background: #0d0d0d; 
     display: flex;
     flex-direction: row;
     gap: 30px;
@@ -47,17 +56,13 @@ table,tr,th{
     box-sizing: border-box;
     padding: 10px;
     z-index: 1;
-   
-
     font-size: 10px;
-
     margin-left: 50px;
     width: 400px;
     height: 400px;
     background: #FDB57C;
     background: linear-gradient(130deg, rgb(250, 192, 144) 1%, rgb(252, 165, 108) 15%, rgb(250, 116, 59) 59%, rgb(248, 91, 24) 100%);
-        box-shadow: 0px 0px 694px 8px rgba(255, 153, 1, 0.801);
-
+ box-shadow: 0px 0px 694px 8px rgba(255, 153, 1, 0.801);
     border-radius: 41px;
 }
 
@@ -125,26 +130,55 @@ table,tr,th{
      background: #1a10a7;
 }
 #carrosel {
-    display: flex;
-    flex-direction: row;
-    margin-top: 40px;
-    margin-left: -9px;
-    gap: 12px;
-    justify-content: center;
-    align-items: center;
+   position: relative;
+   height: 114px;
+   max-width: 100%;
+   overflow-x: scroll;
+   overflow-y: hidden;
+   padding-left: 0px;
+   padding-right: 0px; 
+}
+#carrosel::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
 }
 
+#carrosel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#carrosel::-webkit-scrollbar-thumb {
+  background: #4a5568;
+  border-radius: 4px;
+}
+
+#carrosel::-webkit-scrollbar-thumb:hover {
+  background: #2e5dad;
+}
+
+#carrosel::-webkit-scrollbar-button {
+  display: none;
+}
+#carrosel-inner{
+display: flex;
+flex-direction: row;
+transition: transform 0.5s ease-in-out;
+
+gap: 12px;
+margin-top: 40px;
+align-items: center;
+justify-content: center;
+
+}
 .locais {
+  
     background: #ffb880;
     height: 65px;
-    width: 97px;
+   padding-left: 0px;
+   padding-right: 0px;
     border-radius: 25px;
     opacity: 0.5;
-}
-
-.seta {
-    width: 30px;
-    height: 30px;
+     min-width: 30%;
 }
 
 #graficos {
@@ -244,18 +278,24 @@ table,tr,th{
     
 }
 
-#tabela {
-    display: flex;
-    box-sizing: border-box;
+#tabela {  
+  display: block;
+     flex: 1;
     padding: 10px;
 }
 
 #Luminosidade {
+   display: flex;
+   overflow: hidden;
    
 }
-
 #qualidade_ar {
-
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: center;
+ text-align: start;
+   
 }
 
 #luz {
@@ -267,9 +307,40 @@ table,tr,th{
 }
 
 #menu_dispositivo {
-  
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  justify-content: center;
 }
 
 #robo_iot {
-   
+   display: flex;
+   align-items: center;
+   font-size: 20px;
+   justify-content: center;
+}
+.menu{
+    width: 1300px;
+    height: 800px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    z-index: 11;
+     background-image: linear-gradient(#141414, #141414),
+        linear-gradient(90deg, rgba(245, 245, 245, 1) 27%, rgba(0, 0, 0, 1) 100%);
+ border: 1px ridge transparent;
+    border-radius: 20px;
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+#luzMenu{
+             box-shadow: 0px 0px 200px 334px rgb(44 57 177 / 41%);
+             z-index: 14;
+}
+.graficosJs{
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    z-index: 1;
 }
