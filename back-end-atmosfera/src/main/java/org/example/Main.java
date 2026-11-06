@@ -45,7 +45,6 @@ public class Main {
         servidor.setExecutor(Executors.newFixedThreadPool(8));
         servidor.start();
         System.out.println("Página aberta em: http://localhost:8080");
-
     }
 
     private static void managerMethods(HttpExchange http) throws IOException {
@@ -69,10 +68,10 @@ public class Main {
         } catch (SQLException erro) {
             erro.printStackTrace();
             respond(http, 500, "{\"Erro\":\"Erro ao acessar o banco\"}");
-        }  catch (Exception erro) {
+        } catch (Exception erro) {
             erro.printStackTrace();
             respond(http, 500, "{\"Erro\":\"Erro interno\"}");
-    }
+        }
     }
 
     private static void listar(HttpExchange http) throws IOException, SQLException {
@@ -107,36 +106,42 @@ public class Main {
 
     private static void cadastrar(HttpExchange http) throws IOException, SQLException {
         Map<String, String> data = readForm(http);
-        String time_stamp = String.valueOf(data.getOrDefault("time_stamp", "")).trim();
-        String data_hora = String.valueOf(data.getOrDefault("data_hora", "")).trim();
-        double temperatura = Double.parseDouble(data.getOrDefault("temperatura", ""));
-        double umidade = Double.parseDouble(data.getOrDefault("umidade", ""));
-        double pressao = Double.parseDouble(data.getOrDefault("pressao", ""));
-        double altitude = Double.parseDouble(data.getOrDefault("altitude", ""));
-        double luminosidade = Double.parseDouble(data.getOrDefault("luminosidade", ""));
-        double velocidade_vento = Double.parseDouble(data.getOrDefault("velocidade_vento", ""));
-        double direcao_vento = Double.parseDouble(data.getOrDefault("direcao_vento", ""));
-        double intensidade_wifi = Double.parseDouble(data.getOrDefault("intensidade_wifi", ""));
-        int id_dispositivo_fk = Integer.parseInt(data.getOrDefault("id_dispositivo_fk", ""));
+        try {
+            String time_stamp = String.valueOf(data.getOrDefault("time_stamp", "")).trim();
+            String data_hora = String.valueOf(data.getOrDefault("data_hora", "")).trim();
+            double temperatura = Double.parseDouble(data.getOrDefault("temperatura", ""));
+            double umidade = Double.parseDouble(data.getOrDefault("umidade", ""));
+            double pressao = Double.parseDouble(data.getOrDefault("pressao", ""));
+            double altitude = Double.parseDouble(data.getOrDefault("altitude", ""));
+            double luminosidade = Double.parseDouble(data.getOrDefault("luminosidade", ""));
+            double velocidade_vento = Double.parseDouble(data.getOrDefault("velocidade_vento", ""));
+            double direcao_vento = Double.parseDouble(data.getOrDefault("direcao_vento", ""));
+            double intensidade_wifi = Double.parseDouble(data.getOrDefault("intensidade_wifi", ""));
+            int id_dispositivo_fk = Integer.parseInt(data.getOrDefault("id_dispositivo_fk", ""));
 
-        if (time_stamp.isEmpty() || data_hora.isEmpty()) {
-            respond(http, 400, "{\"Erro\":\"Preencha todos os campos\"}");
-            return;
+            if (time_stamp.isEmpty() || data_hora.isEmpty()) {
+                respond(http, 400, "{\"Erro\":\"Preencha todos os campos\"}");
+                return;
+            }
+            DAO.cadastrar(new Registro(time_stamp, data_hora, temperatura, umidade, pressao, altitude, luminosidade, velocidade_vento, direcao_vento, intensidade_wifi, id_dispositivo_fk));
+            respond(http, 201, "{\"mensagem\":\"Cadastrado com sucesso\"}");}
+         catch(NumberFormatException e){
+                respond(http, 400, "{\"Erro\":\"Campo numérico inválido\"}");
+                return;
+            }
         }
-        DAO.cadastrar(new Registro(time_stamp, data_hora, temperatura, umidade, pressao, altitude, luminosidade, velocidade_vento, direcao_vento, intensidade_wifi, id_dispositivo_fk));
-    }
 
-    private static void respond(HttpExchange http, int status, String message) throws IOException {
-        respond(http, status, message, "application/json");
-    }
+        private static void respond (HttpExchange http,int status, String message) throws IOException {
+            respond(http, status, message, "application/json");
+        }
 
-    private static void respond(HttpExchange http, int status, String message, String type) throws IOException {
-        byte[] response = message.getBytes(StandardCharsets.UTF_8);
-        http.getResponseHeaders().set("Content-type", type + "; charset=UTF-8");
-        http.sendResponseHeaders(status, response.length);
-        http.getResponseBody().write(response);
-        http.close();
-    }
+        private static void respond (HttpExchange http,int status, String message, String type) throws IOException {
+            byte[] response = message.getBytes(StandardCharsets.UTF_8);
+            http.getResponseHeaders().set("Content-type", type + "; charset=UTF-8");
+            http.sendResponseHeaders(status, response.length);
+            http.getResponseBody().write(response);
+            http.close();
+        }
 
     /*private static void openPage(HttpExchange http) throws IOException {
         if (!http.getRequestMethod().equals("GET")) {
@@ -158,4 +163,4 @@ public class Main {
 
         }
     }*/
-}
+    }
