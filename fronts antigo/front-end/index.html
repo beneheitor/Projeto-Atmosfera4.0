@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.js"></script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atmosfera 4_0</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1></h1>
+    </header>
+    <main>
+        <div id="dashboard">
+            <section id="inicio">
+                <div id="temperatura">
+                    <div id="endereco">
+                        <img src="../Atmosfera4_0/img/gettyimages-1373024887-612x612 (1).png" alt="" id="localizacao">
+                        <h1> Senai - Conectividadee <span id="estado">15:30</span></h1>
+                    </div>
+                    <div id="clima">
+                        <div id="tempo">
+                            <img src="../Atmosfera4_0/img/5213380.png" alt="" id="sol">
+                            <h1 id="celsius">27.4 °C</h1>
+                            <p>moderate....</p>
+                        </div>
+                        <div id="botoes">
+                            <button id="manha" class="botao"></button>
+                            <button id="tarde" class="botao"></button>
+                            <button id="noite" class="botao"></button>
+                            <button id="madrugada" class="botao"></button>
+                        </div>
+                    </div>
+                    <div id="carrossel">     
+                        <div id="carrossel-inner">
+                        
+                        <div class="locais">Ginasio</div>
+                        <div class="locais">Lab 001</div>
+                        <div class="locais">refeitorio</div>
+                        <div class="locais">Lab 001</div>
+                        <div class="locais">Ginasio</div>
+                        </div>
+                      
+                    </div>
+                </div>
+
+                <div id="graficos">
+                    <div class="registro"onclick="menuExpandido('Umidade')" ><img src="../Atmosfera4_0/img/agua.png" alt="" class="icon"> Umidade
+                        <div class="coleta"> - </div>
+                    </div>
+                    <div class="registro" onclick="menuExpandido('Pressao')"><img src="../Atmosfera4_0/img/pressao.png" alt=""class="icon"> Pressao
+                    <div class="coleta"> - </div>
+                </div>
+                    <div class="registro" onclick="menuExpandido('Altitude')"><img src="../Atmosfera4_0/img/altitude.png" alt=""class="icon"> Altitude
+                    <div class="coleta"> - </div>
+                </div>
+                    <div class="registro" onclick="menuExpandido('Velocidade_Vento')"><img src="../Atmosfera4_0/img/vento.png" alt=""class="icon"> Velocidade_Vento
+                    <div class="coleta"> - </div>
+                </div>
+                    <div class="registro" onclick="menuExpandido('Direção_Vento')" ><img src="../Atmosfera4_0/img/direcao.png" alt=""class="icon">Direção_Vento
+                    <div class="coleta"> - </div>
+                </div>
+                    <div class="registro" onclick="menuExpandido('Intensidade_Wifi')" ><img src="../Atmosfera4_0/img/wifi.png" alt=""class="icon">Intensidade_Wifi
+                    <div class="coleta"> - </div>
+                </div>
+                </div>
+            </section>
+            <section id="meio">
+                <div id="dispositivo" class="fundo">
+            
+                    <img src="../Atmosfera4_0/img/antena.png" alt="" class="img_dis">
+                          <div id="corpo_dispositivos">
+                        <h1>Total de Dispositivos:</h1>
+                        <p id="total_dispositivos">24</p>
+                        <p>Todos Onlines</p>
+                    </div>
+                    <div id="barra">A</div>
+                     <img src="../Atmosfera4_0/img/ligado.png" alt="" class="img_dis">
+                          <div id="corpo_atuadores">
+                        <h1>Atuadores Ativos:</h1>
+                        <h2>5/24</h2>
+                        <p>Ex: Ar Condicionado</p>
+                    </div>
+                </div>
+                <div id="mapa" class="fundo">
+                    <p>a</p>
+                </div>
+                <div id="tabela" class="fundo">
+                    <table>
+                        <thead>
+                            <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Local</th>
+                            <th>Temp(°C) </th>
+                            <th>Umidade(%)</th>
+                            <th>Vel_Vento</th>
+                            <th>wifi(dbm)</th>
+                            <th>Ultimo registro</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                             <td>-</td>
+                             <td>-</td>
+                             <td>-</td>
+                             <td>-</td>
+                             <td>-</td>
+                             <td>-</td>
+                             <td>-</td>
+                             <td>-</td>
+                            </tr>
+                            
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <aside id="final">
+                <div id="Luminosidade" class="fundo">
+                   <canvas id="graficoLum"></canvas>
+                </div>
+                <div id="qualidade_ar" class="fundo">
+                     <h1>Qualidade do ar </h1>
+                   <canvas id="graficoAR" width="600" height="500"></canvas>
+                      <div id="id_qualidade">a</div>
+                </div>
+                <button id="menu_dispositivo" class="fundo">
+                    <div>Ver Todos os Dispositivos</div>
+                </button>
+                <button id="robo_iot" class="fundo">
+                    <p>Ir Para o ROBO IOT</p>
+                </button>
+            </aside>
+            <div id="luz">
+                <p>b</p>
+            </div>
+        </div>
+    </main>
+
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/carrossel.js"></script>
+</body>
+
+</html>
