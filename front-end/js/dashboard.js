@@ -42,7 +42,8 @@ function menuExpandido(coleta,xValues,yValues) {
         default: return;
     }
 
-   
+   const valores = window.graficos?.[idColeta] ?? [];
+
     const menuAntigo = document.querySelector('.menu');
     if (menuAntigo) {
         menuAntigo.remove();
@@ -86,7 +87,7 @@ function menuExpandido(coleta,xValues,yValues) {
     meuGrafico = new Chart(grafico, {
         type: tipo,
         data: {
-            labels: xValues,
+            labels: valores.map((_, i) => `Leitura ${i + 1}`),
             datasets: [{
                 backgroundColor: barColors,
                 data: yValues

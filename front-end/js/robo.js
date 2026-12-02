@@ -1,44 +1,33 @@
-
-
 function mostrarNaTela(registro) {
-    umidadeht.textContent = registro.umidade
-    pressaoht.textContent = registro.pressao
-    altitudeht.textContent = registro.altitude
-    velVentoht.textContent = registro.velocidade_vento
-    dirVentoht.textContent = registro.direcao_vento
-    intensidadeWifiht.textContent = registro.intensidade_wifi
+  if (dispositivoAtual) return; // não sobrescreve o dispositivo selecionado
+
+  const campos = {
+    "#clima .celsius": `${registro.temperatura} °C`,
+    ".coleta.umidade": registro.umidade,
+    ".coleta.pressao": registro.pressao,
+    ".coleta.altitude": registro.altitude,
+    ".coleta.velVento": registro.velocidade_vento,
+    ".coleta.dirVento": registro.direcao_vento,
+    ".coleta.intenWifi": registro.intensidade_wifi
+  };
+
+  for (const [seletor, valor] of Object.entries(campos)) {
+    const el = document.querySelector(seletor);
+    if (el) el.textContent = valor;
+  }
 }
 
 async function carregarDados() {
-    try {
-        const response = await fetch("/api/atmosfera4")
-        if (!response.ok) throw new Error(`HTTP ${response.status}`)
-        const registros = await response.json()
-        if (registros.length > 0) {
-            mostrarNaTela(registros[registros.length - 1])
-        }
-    } catch (erro) {
-        console.error("Erro ao carregar dados: ", erro)
+  try {
+    const response = await fetch("/api/atmosfera4")
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const registros = await response.json()
+    if (registros.length > 0) {
+      mostrarNaTela(registros[registros.length - 1])
     }
-}
-
-
-
-function gerarLeitur() {
-    const agora = new Date()
-    return {
-        time_stamp: Math.floor(agora.getTime() / 1000),
-        data_hora: dataHoraLocal(agora),
-        temperatura: aleatorio(20, 38),
-        umidade: aleatorio(40, 95),
-        pressao: aleatorio(0.9, 1.2, 2),
-        altitude: aleatorio(700, 800),
-        luminosidade: aleatorio(0, 100),
-        velocidade_vento: aleatorio(0, 15),
-        direcao_vento: aleatorio(0, 360),
-        intensidade_wifi: aleatorio(-85, -50),
-        id_dispositivo_fk: inteiro(1, 3)
-    }
+  } catch (erro) {
+    console.error("Erro ao carregar dados: ", erro)
+  }
 }
 
 const ultimoValorCampo = (valor, padrao = 0) => {
@@ -61,8 +50,8 @@ async function enviarDados(nome) {
   const params = new URLSearchParams({
     timeStamp: String(ultimoValorCampo(dados.timeStamp, Math.floor(Date.now() / 1000))),
     dataHora: String(ultimoValorCampo(dados.dataHora, dataHoraLocal(new Date()))),
-    nome: String(dados.nome ?? nome),
-    tipo: String(dados.tipo ?? ""),
+    nomeDispositivo: String(dados.nome ?? nome),
+    tipoDispositivo: String(dados.tipo ?? ""),
     localizacao: String(dados.localizacao ?? ""),
     nomeAtuador: String(dados.nomeAtuador ?? ""),
     ultimoComando: String(dados.ultimoComando ?? "NONE"),
@@ -76,7 +65,7 @@ async function enviarDados(nome) {
     dirVento: String(ultimoValorCampo(dados.dirVento, 0)),
     intenWifi: String(ultimoValorCampo(dados.intenWifi, 0)),
     idDispositivoFk: String(ultimoValorCampo(dados.idDispositivoFk, 1)),
-    gatewayPai: String(ultimoValorCampo(dados.gatewayPai, 0))
+    gatewayPai: String(ultimoValorCampo(dados.gatewayPai, 1))
   });
 
   try {
@@ -111,28 +100,8 @@ async function iniciarEnvio(nome) {
     setTimeout(() => iniciarEnvio(nome), 30000);
   }
 }
-async function iniciarEnvio(nome) {
-    try {
-        await enviarDados(nome)
-    } finally {
-        setTimeout(iniciarEnvio, 30000)
-    }
-}
-
-/*TEMPERATURA DA CIDADE MAIS QUENTE DO BRASIL PARA SIMULAR DADO*/ 
-async function temperatura() {
-    const url = "https://radarmeteorologico.com.br/api/v1/temperaturas?limite=1"
-    try{
-        const response = await fetch(url)
-        const resultado = await response.json()
-
-        temperatura.textContent = resultado.temperatura
-        
-    } catch(erro){
-        console.erro("Erro: ", erro)
-    }
-}
-
+ 
+carregarDados()
 
 
 

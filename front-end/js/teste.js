@@ -4,16 +4,16 @@ const totalDis = document.getElementById("total_dispositivos");
 const totalAtu = document.getElementById("total_atuadores");
 
 const aleatorio = (min, max, casas = 1) =>
-    Number((Math.random() * (max - min) + min).toFixed(casas))
+  Number((Math.random() * (max - min) + min).toFixed(casas))
 
 const inteiro = (min, max) =>
-    Math.floor(Math.random() * (max - min + 1)) + min
+  Math.floor(Math.random() * (max - min + 1)) + min
 
 const p = n => String(n).padStart(2, '0')
 
 function dataHoraLocal(d) {
-    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ` +
-           `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ` +
+    `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`
 }
 
 function statusDis(status) {
@@ -72,27 +72,27 @@ function criarDispositivo(nome, dados) {
 function gerarLeitura(nome) {
   const dados = dispositivos[nome];
   if (!dados) return;
-const agora = new Date()
+  const agora = new Date()
   Object.keys(dados).forEach((chave) => {
-     
+
     switch (chave) {
       case "dataHora":
-       dados[chave] = dataHoraLocal(agora)
-       break;
-       case "timeStamp":
+        dados[chave] = dataHoraLocal(agora)
+        break;
+      case "timeStamp":
         dados[chave] = Math.floor(agora.getTime() / 1000);
         break;
       case "celsius":
         dados[chave].push(getRandomIntInclusive(10, 30));
         break;
-      case "umidade":
-      case "pressao":
-      case "altitude":
-      case "velVento":
-      case "dirVento":
-      case "intenWifi":
-      case "luminosidade":
-        dados[chave].push(getRandomIntInclusive(1, 3));
+      case "umidade": dados[chave].push(aleatorio(40, 95)); break;
+      case "pressao": dados[chave].push(aleatorio(0.9, 1.2, 2)); break;
+      case "altitude": dados[chave].push(aleatorio(700, 800)); break;
+      case "luminosidade": dados[chave].push(aleatorio(0, 100)); break;
+      case "velVento": dados[chave].push(aleatorio(0, 15)); break;
+      case "dirVento": dados[chave].push(aleatorio(0, 360)); break;
+      case "intenWifi": dados[chave].push(aleatorio(-85, -50));
+        //dados[chave].push(getRandomIntInclusive(1, 3));
         break;
     }
 
@@ -100,9 +100,9 @@ const agora = new Date()
       dados[chave].shift();
     }
 
-    const ultimoValor = Array.isArray(dados[chave])
+    const ultimoValor = ultimoValorCampo(dados[chave]); /*Array.isArray(dados[chave])
       ? dados[chave][dados[chave].length - 1]
-      : dados[chave];
+      : dados[chave];*/
 
 
     const celulaTabela = document.querySelector(`#tabelaInner tr[data-nome="${nome}"] .${chave}`);
@@ -158,7 +158,7 @@ function selecionar(nome) {
 
   Object.keys(dados).forEach((chave) => {
     const elemento = document.querySelectorAll(`.${chave}`);
-    const ultimoValor = dados[chave][dados[chave].length - 1] ?? 0;
+    const ultimoValor = ultimoValorCampo(dados[chave]);
     animarElemento(elemento, ultimoValor);
   });
 }
@@ -248,10 +248,10 @@ function menuDispositivo() {
     const tipoDisp = document.getElementById("tipoDispositivo").value.trim();
     const inputLocali = document.getElementById("inputLocalizacao").value.trim()
     const status = document.getElementById("statusDisp").value.trim();
-    if (!nomeDigitado && !nomeAtuador && !tipoDisp && !inputLocali && !status) return alert("Algum campo esta vazio");
+    if (!nomeDigitado || !nomeAtuador || !tipoDisp || !inputLocali || !status) return alert("Algum campo esta vazio");
     let tama = Object.keys(dispositivos).length;
     statusDis(status);
-   
+
     if (!inputLocali || inputLocali === "") return;
     criarDispositivo(nomeDigitado, {
       idDispositivo: [tama += 1],
@@ -259,7 +259,7 @@ function menuDispositivo() {
       tipo: tipoDisp,
       localizacao: inputLocali,
       nomeAtuador: nomeAtuador,
-      statusAtuador: "true",
+      statusAtuador: statusDis(status),
       timeStamp: '0',
       dataHora: '0',
       celsius: [],
@@ -270,7 +270,7 @@ function menuDispositivo() {
       dirVento: [],
       intenWifi: [],
       luminosidade: [],
-      idDispositivoFk: 0,         
+      idDispositivoFk: tama,
       ultimoComando: "0",
       gatewayPai: 0
     });
@@ -279,7 +279,7 @@ function menuDispositivo() {
     console.log(dispositivos[dispositivoAtual]);
     gerarLeitura(nomeDigitado);
     criarTabela(nomeDigitado)
-    
+
     setInterval(() => {
       gerarLeitura(nomeDigitado);
     }, 3000);
@@ -287,7 +287,7 @@ function menuDispositivo() {
     if (typeof criarCarrossel === "function") {
       criarCarrossel();
     }
-iniciarEnvio(nomeDigitado)
+    iniciarEnvio(nomeDigitado)
     menuDis.remove();
   });
 }
@@ -306,12 +306,12 @@ function criarTabela(nome) {
     <tr data-nome="${nome}">
       <td class="idDispositivo">${dados.idDispositivo}</td>
       <td class="nome">${dados.nome}</td>
-      <td>-</td>
+      <td class="localizacao">${dados.localizacao}</td>
       <td class="celsius">-</td>
       <td class="umidade">-</td>
       <td class="velVento">-</td>
       <td class="intenWifi">-</td>
-      <td>-</td>
+      <td class="dataHora">${dados.dataHora}</td>
     </tr>
   `);
 }
