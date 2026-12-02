@@ -1,12 +1,4 @@
-const grafico = document.getElementById('graficos') 
-const umidadeht = document.getElementById('umidade')
-const pressaoht = document.getElementById('pressao')
-const altitudeht = document.getElementById('altitude')
-const velVentoht = document.getElementById('velVento')
-const dirVentoht = document.getElementById('dirVento')
-const intensidadeWifiht = document.getElementById('intenWifi')
 
-const temperatura = document.getElementById('celsius')
 
 function mostrarNaTela(registro) {
     umidadeht.textContent = registro.umidade
@@ -30,20 +22,9 @@ async function carregarDados() {
     }
 }
 
-const aleatorio = (min, max, casas = 1) =>
-    Number((Math.random() * (max - min) + min).toFixed(casas))
 
-const inteiro = (min, max) =>
-    Math.floor(Math.random() * (max - min + 1)) + min
 
-const p = n => String(n).padStart(2, '0')
-
-function dataHoraLocal(d) {
-    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ` +
-           `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`
-}
-
-function gerarLeitura() {
+function gerarLeitur() {
     const agora = new Date()
     return {
         time_stamp: Math.floor(agora.getTime() / 1000),
@@ -60,33 +41,79 @@ function gerarLeitura() {
     }
 }
 
-async function enviarDados() {
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 10000)
-    try {
-        const response = await fetch("/api/atmosfera4", {
-            method: "POST",
-            body: new URLSearchParams(gerarLeitura()),
-            signal: controller.signal
-        })
-        console.log("Status:", response.status)
-        const resultado = await response.json().catch(() => null)
-        if (response.ok) {
-            console.log("Dados cadastrados com sucesso!", resultado)
-        } else {
-            console.error("Erro ao cadastrar:", resultado)
-        }
-    } catch (erro) {
-        console.error("Erro: ", erro)
-    } finally {
-        clearTimeout(timer)
+const ultimoValorCampo = (valor, padrao = 0) => {
+  if (Array.isArray(valor)) {
+    return valor.length > 0 ? valor[valor.length - 1] : padrao;
+  }
+  return valor !== undefined && valor !== null && valor !== "" ? valor : padrao;
+};
+
+async function enviarDados(nome) {
+  const dados = dispositivos[nome];
+  if (!dados) {
+    console.error("Dispositivo não encontrado para envio:", nome);
+    return;
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+
+  const params = new URLSearchParams({
+    timeStamp: String(ultimoValorCampo(dados.timeStamp, Math.floor(Date.now() / 1000))),
+    dataHora: String(ultimoValorCampo(dados.dataHora, dataHoraLocal(new Date()))),
+    nome: String(dados.nome ?? nome),
+    tipo: String(dados.tipo ?? ""),
+    localizacao: String(dados.localizacao ?? ""),
+    nomeAtuador: String(dados.nomeAtuador ?? ""),
+    ultimoComando: String(dados.ultimoComando ?? "NONE"),
+    statusAtuador: String(Boolean(dados.statusAtuador)),
+    celsius: String(ultimoValorCampo(dados.celsius, 0)),
+    umidade: String(ultimoValorCampo(dados.umidade, 0)),
+    pressao: String(ultimoValorCampo(dados.pressao, 0)),
+    altitude: String(ultimoValorCampo(dados.altitude, 0)),
+    luminosidade: String(ultimoValorCampo(dados.luminosidade, 0)),
+    velVento: String(ultimoValorCampo(dados.velVento, 0)),
+    dirVento: String(ultimoValorCampo(dados.dirVento, 0)),
+    intenWifi: String(ultimoValorCampo(dados.intenWifi, 0)),
+    idDispositivoFk: String(ultimoValorCampo(dados.idDispositivoFk, 1)),
+    gatewayPai: String(ultimoValorCampo(dados.gatewayPai, 0))
+  });
+
+  try {
+    const response = await fetch("/api/atmosfera4", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+      },
+      body: params.toString(),
+      signal: controller.signal
+    });
+
+    console.log("Status:", response.status);
+    const resultado = await response.json().catch(() => null);
+
+    if (response.ok) {
+      console.log("Dados cadastrados com sucesso!", resultado);
+    } else {
+      console.error("Erro ao cadastrar:", resultado);
     }
+  } catch (erro) {
+    console.error("Erro na requisição:", erro);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
-async function iniciarEnvio() {
+async function iniciarEnvio(nome) {
+  try {
+    await enviarDados(nome);
+  } finally {
+    setTimeout(() => iniciarEnvio(nome), 30000);
+  }
+}
+async function iniciarEnvio(nome) {
     try {
-        await enviarDados()
-        await carregarDados()
+        await enviarDados(nome)
     } finally {
         setTimeout(iniciarEnvio, 30000)
     }
@@ -110,5 +137,3 @@ async function temperatura() {
 
 
 
-iniciarEnvio()
-carregarDados()

@@ -22,12 +22,18 @@
     inherits: true;
 }
 
+@property --corLocal {
+    syntax: '<color>';
+    initial-value: rgb(248, 91, 24);
+    inherits: true;
+}
+
 :root {
     --corTemp1: rgb(250, 192, 144);
     --corTemp2: rgb(252, 165, 108);
     --corTemp3: rgb(250, 116, 59);
     --corTemp4: rgb(248, 91, 24);
-
+    --corLocal: #ffb880;
 }
 
 * {
@@ -52,6 +58,7 @@ main {
     justify-content: center;
 }
 
+
 table {
     width: 100%;
     height: auto;
@@ -62,14 +69,24 @@ table {
     border-radius: 20px;
 }
 
+tr {
+    border: 1px solid;
+    border: 2px ridge transparent;
+    background-image: linear-gradient(#202020, #202020), linear-gradient(-30deg, rgb(0, 0, 0) 27%, var(--corTemp4) 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+
 tr,
 th,
 td {
     height: 32px;
     padding: 3px;
-    border: 1px solid;
+    
 }
-
+td{
+     height: 12px;
+}
 thead {
     border-radius: 20px;
 }
@@ -77,7 +94,7 @@ thead {
 #dashboard {
     position: relative;
     z-index: 2;
-    border: 1px ridge transparent;
+    border: 3px ridge transparent;
     border-radius: 20px;
     background-image: linear-gradient(#202020, #202020), linear-gradient(-30deg, rgb(0, 0, 0) 27%, var(--corTemp4) 100%);
     background-origin: border-box;
@@ -125,7 +142,7 @@ thead {
     grid-template-columns: 288px 100px;
 }
 
-#celsius {
+.celsius {
     font-size: 65px;
 }
 
@@ -216,7 +233,7 @@ thead {
 }
 
 .locais {
-    background: #ffb880;
+    background: var(--corLocal);
     flex: 0 0 30%;
     height: 65px;
     border-radius: 16px;
@@ -226,6 +243,7 @@ thead {
     display: flex;
     align-items: center;
     justify-content: center;
+    
 }
 
 .locais.ativo {
@@ -353,10 +371,7 @@ thead {
 
 }
 
-
-
-
-#qualidade_ar {
+#dispositivoSelecionado {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -427,4 +442,122 @@ thead {
     background-position: center;
     outline: transparent;
     background-repeat: no-repeat;
+}
+
+.menuDis {
+    width: 1300px;
+    height: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+
+    position: absolute;
+    z-index: 11;
+
+    border: 2px ridge transparent;
+    background-image: linear-gradient(#202020, #202020), linear-gradient(-30deg, rgb(0, 0, 0) 27%, var(--corTemp4) 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    border-radius: 20px;
+}
+
+.divPaiDispo {
+    margin: auto;
+    width: 40%;
+    height: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    box-shadow: rgba(255, 255, 255, 0.45) 0px 25px 20px -20px;
+    border: 0.5px solid rgba(245, 245, 245, 0.45);
+    border-radius: 4px;
+}
+
+
+.inputDis,
+.selectDis {
+    height: 55px;
+    width: 60%;
+    border: 2px ridge transparent;
+    background-image: linear-gradient(#5c5c5c, #5c5c5c), linear-gradient(-30deg, rgb(0, 0, 0) 27%, var(--corTemp4) 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.selectDis option{
+    color: #000;
+}
+
+
+
+#btn-dis {
+    width: 220px;
+    height: 50px;
+    border: none;
+    outline: none;
+    color: #fff;
+    background: #111111b9;
+    cursor: pointer;
+    position: relative;
+    z-index: 0;
+    border-radius: 10px;
+}
+
+#btn-dis:before {
+    content: '';
+    background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    background-size: 400%;
+    z-index: -1;
+    filter: blur(5px);
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    animation: glowing 20s linear infinite;
+    opacity: 0;
+    transition: opacity .3s ease-in-out;
+    border-radius: 10px;
+}
+
+#btn-dis:active {
+    color: #000
+}
+
+#btn-dis:active:after {
+    background: transparent;
+}
+
+#btn-dis:hover:before {
+    opacity: 1;
+}
+
+#btn-dis:after {
+    z-index: -1;
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #111111b9;
+    left: 0;
+    top: 0;
+    border-radius: 10px;
+}
+
+@keyframes glowing {
+    0% {
+        background-position: 0 0;
+    }
+
+    50% {
+        background-position: 400% 0;
+    }
+
+    100% {
+        background-position: 0 0;
+    }
 }

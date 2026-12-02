@@ -18,7 +18,8 @@ import java.util.concurrent.Executors;
 
 public class Main {
     private static final RegistroDAO DAO = new RegistroDAO();
-
+   private static final DispositivoDAO DAOdis = new DispositivoDAO();
+    private static final AtuadoresDAO DAOatu = new AtuadoresDAO();
     public static void main(String[] args) throws Exception {
         Link.testarConexao();
         HttpServer servidor = HttpServer.create(new InetSocketAddress("0.0.0.0", 8080), 0);
@@ -107,22 +108,31 @@ public class Main {
     private static void cadastrar(HttpExchange http) throws IOException, SQLException {
         Map<String, String> data = readForm(http);
         try {
-            String time_stamp = String.valueOf(data.getOrDefault("time_stamp", "")).trim();
-            String data_hora = String.valueOf(data.getOrDefault("data_hora", "")).trim();
-            double temperatura = Double.parseDouble(data.getOrDefault("temperatura", ""));
+            String time_stamp = String.valueOf(data.getOrDefault("timeStamp", "")).trim();
+            String data_hora = String.valueOf(data.getOrDefault("dataHora", "")).trim();
+            String nome = String.valueOf(data.getOrDefault("nome","")).trim();
+            String tipo = String.valueOf(data.getOrDefault("tipo","")).trim();
+            String localizacao = String.valueOf(data.getOrDefault("localizacao","")).trim();
+            String nomeAtuador = String.valueOf(data.getOrDefault("nomeAtuador","")).trim();
+            String ultimoComando = String.valueOf(data.getOrDefault("ultimoComando","")).trim();
+            boolean statusAtuador = Boolean.parseBoolean(data.getOrDefault("statusAtuador", "").trim());
+            double temperatura = Double.parseDouble(data.getOrDefault("celsius", ""));
             double umidade = Double.parseDouble(data.getOrDefault("umidade", ""));
             double pressao = Double.parseDouble(data.getOrDefault("pressao", ""));
             double altitude = Double.parseDouble(data.getOrDefault("altitude", ""));
             double luminosidade = Double.parseDouble(data.getOrDefault("luminosidade", ""));
-            double velocidade_vento = Double.parseDouble(data.getOrDefault("velocidade_vento", ""));
-            double direcao_vento = Double.parseDouble(data.getOrDefault("direcao_vento", ""));
-            double intensidade_wifi = Double.parseDouble(data.getOrDefault("intensidade_wifi", ""));
-            int id_dispositivo_fk = Integer.parseInt(data.getOrDefault("id_dispositivo_fk", ""));
-
+            double velocidade_vento = Double.parseDouble(data.getOrDefault("velVento", ""));
+            double direcao_vento = Double.parseDouble(data.getOrDefault("dirVento", ""));
+            double intensidade_wifi = Double.parseDouble(data.getOrDefault("intenWifi", ""));
+            int id_dispositivo_fk = Integer.parseInt(data.getOrDefault("idDispositivoFk", ""));
+            int gatewayPai = Integer.parseInt(data.getOrDefault("gatewayPai", ""));
+            
             if (time_stamp.isEmpty() || data_hora.isEmpty()) {
                 respond(http, 400, "{\"Erro\":\"Preencha todos os campos\"}");
                 return;
             }
+            DAOdis.cadastrar(new Dispositivo(nome,localizacao,tipo,gatewayPai));
+            DAOatu.cadastrar(new Atuadores(nomeAtuador,statusAtuador,ultimoComando,id_dispositivo_fk));
             DAO.cadastrar(new Registro(time_stamp, data_hora, temperatura, umidade, pressao, altitude, luminosidade, velocidade_vento, direcao_vento, intensidade_wifi, id_dispositivo_fk));
             respond(http, 201, "{\"mensagem\":\"Cadastrado com sucesso\"}");}
          catch(NumberFormatException e){
