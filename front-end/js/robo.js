@@ -48,7 +48,7 @@ async function enviarDados(nome) {
   const timer = setTimeout(() => controller.abort(), 10000);
 
   const params = new URLSearchParams({
-    timeStamp: String(ultimoValorCampo(dados.timeStamp, Math.floor(Date.now() / 1000))),
+    timeStamp: 0,
     dataHora: String(ultimoValorCampo(dados.dataHora, dataHoraLocal(new Date()))),
     nomeDispositivo: String(dados.nome ?? nome),
     tipoDispositivo: String(dados.tipo ?? ""),
@@ -102,7 +102,3 @@ async function iniciarEnvio(nome) {
 }
  
 carregarDados()
-
-
-
-

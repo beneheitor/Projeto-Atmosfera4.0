@@ -272,7 +272,7 @@ function menuDispositivo() {
       luminosidade: [],
       idDispositivoFk: tama,
       ultimoComando: "0",
-      gatewayPai: 0
+      gatewayPai: null
     });
 
     dispositivoAtual = nomeDigitado;
